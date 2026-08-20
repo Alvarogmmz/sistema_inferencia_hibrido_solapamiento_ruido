@@ -1,4 +1,4 @@
-# 🧠 Sistema de Inferencia Híbrido Bayesiano–Difuso
+# Sistema de Inferencia Híbrido Bayesiano–Difuso
 
 > Estimación robusta bajo **ruido** y **solapamiento distribucional**: ¿merece la pena fusionar un modelo bayesiano generativo con un sistema de inferencia difusa, o basta con cada componente por separado?
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 📌 ¿De qué va esto?
+## Descripción
 
 Este repositorio contiene el código completo de un **Trabajo Fin de Máster** que compara tres estimadores sobre datos sintéticos controlados:
 
@@ -22,7 +22,7 @@ Este repositorio contiene el código completo de un **Trabajo Fin de Máster** q
 |---|---|---|
 | 🔵 **Bayesiano (GDA)** | Modela cada clase con una distribución y decide con el teorema de Bayes, usando un prior **Normal-Inversa-Wishart** conjugado | Probabilidades bien calibradas cuando el supuesto gaussiano se cumple |
 | 🟠 **Difuso (TSK)** | Sistema de inferencia **Takagi–Sugeno de primer orden** adaptado a clasificación, con partición en rejilla y consecuentes ajustados por mínimos cuadrados regularizados | Flexibilidad ante fronteras no lineales |
-| 🟢 **Híbrido** | Fusiona ambas salidas con un peso `α` (media ponderada o producto geométrico) | Lo mejor de los dos mundos… ¿o no? |
+| 🟢 **Híbrido** | Fusiona ambas salidas con un peso `α` (media ponderada o producto geométrico) | ¿Lo mejor de los dos mundos? |
 
 La pregunta central: **¿en qué condiciones de ruido y solapamiento gana el híbrido?**
 
@@ -35,7 +35,7 @@ Con `α = 1` el híbrido es puro bayesiano; con `α = 0`, puro difuso. Todo lo i
 
 ---
 
-## 🧪 Diseño experimental
+## Diseño experimental
 
 El experimento se organiza en **dos bloques**:
 
@@ -43,24 +43,24 @@ El experimento se organiza en **dos bloques**:
 
 Dos clases $\mathcal{N}(\mu_0,\sigma^2 I)$ y $\mathcal{N}(\mu_1,\sigma^2 I)$ separadas por una **distancia de Mahalanobis** controlada `d_M ∈ {4.0, 2.0, 1.0, 0.5}` (de casi separables a fuertemente solapadas). Sobre esa base se barren cuatro ejes de perturbación:
 
-- 🌫️ **Ruido gaussiano** aditivo — `σ ∈ {0, 0.5, 1.5}`
-- 💥 **Outliers** uniformes — `{1 %, 5 %, 10 %}`
-- 🏷️ **Ruido de etiquetas** simétrico (solo en train) — `{5 %, 10 %, 20 %}`
-- 📐 **Ruido heterocedástico** sobre `x₁` o `x₂` por separado
+- **Ruido gaussiano** aditivo — `σ ∈ {0, 0.5, 1.5}`
+- **Outliers** uniformes — `{1 %, 5 %, 10 %}`
+- **Ruido de etiquetas** simétrico (solo en train) — `{5 %, 10 %, 20 %}`
+- **Ruido heterocedástico** sobre `x₁` o `x₂` por separado
 
 ### Bloque 2 — Geometrías no gaussianas
 
 Donde el supuesto generativo del bayesiano se rompe a propósito:
 
-- ⭕ **Circular** — una clase envuelta por la otra
-- 🌀 **Espiral** — dos brazos entrelazados
-- 🔀 **Multimodal** — mezcla de 4 gaussianas en configuración XOR
+- **Circular** — una clase envuelta por la otra
+- **Espiral** — dos brazos entrelazados
+- **Multimodal** — mezcla de 4 gaussianas en configuración XOR
 
-Cada escenario se repite **200 veces** con semillas distintas (300 muestras por clase, 30 % de test estratificado), y en cada geometría se compara además contra el **error de Bayes teórico**, calculado en forma cerrada o por Monte Carlo.
+Cada escenario se repite **200 veces** con semillas distintas, y en cada geometría se compara además contra el **error de Bayes teórico**, calculado en forma cerrada o por aproximación Monte Carlo.
 
 ---
 
-## 📊 Métricas
+## Métricas
 
 Como los tres modelos devuelven **grados de confianza** y no solo etiquetas, la evaluación es probabilística:
 
@@ -75,7 +75,7 @@ Como los tres modelos devuelven **grados de confianza** y no solo etiquetas, la 
 
 ---
 
-## ⚙️ Instalación
+## Instalación
 
 ```bash
 git clone https://github.com/Alvarogmmz/sistema_inferencia_hibrido_solapamiento_ruido.git
@@ -87,36 +87,36 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install numpy scipy scikit-learn pandas matplotlib
 ```
 
-> ⚠️ Los scripts usan importaciones relativas al paquete (`from modelos... import`), así que **ejecútalos desde `src/tfm/`**.
+> Los scripts usan importaciones relativas al paquete (`from modelos... import`), así que **ejecútalos desde `src/tfm/`**.
 
 ---
 
-## 🚀 Uso
+## Uso
 
 ```bash
 cd src/tfm
 ```
 
-### 1️⃣ Elegir los hiperparámetros del componente difuso
+### Elegir los hiperparámetros del componente difuso
 
 Barre la rejilla `n_mfs_per_feature × ridge` para cada geometría, con una regla de meseta que solo cambia de ganador si la mejora supera una tolerancia.
 
 ```bash
-python3 eleccion_tsk.py                    # → resultados/csv_tsk/
+python3 eleccion_tsk.py
 ```
 
-### 2️⃣ Elegir el peso de fusión α
+### Elegir el peso de fusión α
 
 ```bash
-python3 eleccion_alpha_tsk.py              # → resultados/csv_alpha_tsk/
+python3 eleccion_alpha_tsk.py
 ```
 
 Barre `α ∈ {0.0, 0.1, …, 1.0}` reutilizando los hiperparámetros del paso anterior.
 
-### 3️⃣ Lanzar el experimento completo
+### Lanzar el experimento completo
 
 ```bash
-python3 main_tsk.py                        # → resultados/csv/resultados_experimento_tsk.csv
+python3 main_tsk.py
 ```
 
 ### 4️⃣ Analizar y graficar
@@ -131,12 +131,10 @@ Salidas: resúmenes agregados, comparaciones pareadas modelo-a-modelo, pendiente
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Álvaro G.** — [@Alvarogmmz](https://github.com/Alvarogmmz)
 
-Trabajo Fin de Máster sobre estimación híbrida bayesiano-difusa en presencia de ruido y solapamiento distribucional.
+Trabajo Fin de Máster sobre Inferencia Bayesiana-Fuzzy para la estimación en presencia de ruido y solapamiento distribucional.
 
 ---
-
-<p align="center"><sub>Si el repositorio te resulta útil, considera dejar una ⭐</sub></p>
