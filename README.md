@@ -39,22 +39,22 @@ Con `α = 1` el híbrido es puro bayesiano; con `α = 0`, puro difuso. Todo lo i
 
 El experimento se organiza en **dos bloques**:
 
-### Bloque 1 — Geometría gaussiana, muchos tipos de ruido
+### Bloque 1 - Geometría gaussiana, muchos tipos de ruido
 
 Dos clases $\mathcal{N}(\mu_0,\sigma^2 I)$ y $\mathcal{N}(\mu_1,\sigma^2 I)$ separadas por una **distancia de Mahalanobis** controlada `d_M ∈ {4.0, 2.0, 1.0, 0.5}` (de casi separables a fuertemente solapadas). Sobre esa base se barren cuatro ejes de perturbación:
 
-- **Ruido gaussiano** aditivo — `σ ∈ {0, 0.5, 1.5}`
-- **Outliers** uniformes — `{1 %, 5 %, 10 %}`
-- **Ruido de etiquetas** simétrico (solo en train) — `{5 %, 10 %, 20 %}`
+- **Ruido gaussiano** aditivo - `σ ∈ {0, 0.5, 1.5}`
+- **Outliers** uniformes - `{1 %, 5 %, 10 %}`
+- **Ruido de etiquetas** simétrico (solo en train) - `{5 %, 10 %, 20 %}`
 - **Ruido heterocedástico** sobre `x₁` o `x₂` por separado
 
-### Bloque 2 — Geometrías no gaussianas
+### Bloque 2 - Geometrías no gaussianas
 
 Donde el supuesto generativo del bayesiano se rompe a propósito:
 
-- **Circular** — una clase envuelta por la otra
-- **Espiral** — dos brazos entrelazados
-- **Multimodal** — mezcla de 4 gaussianas en configuración XOR
+- **Circular** - una clase envuelta por la otra
+- **Espiral** - dos brazos entrelazados
+- **Multimodal** - mezcla de 4 gaussianas en configuración XOR
 
 Cada escenario se repite **200 veces** con semillas distintas, y en cada geometría se compara además contra el **error de Bayes teórico**, calculado en forma cerrada o por aproximación Monte Carlo.
 
@@ -65,13 +65,13 @@ Cada escenario se repite **200 veces** con semillas distintas, y en cada geometr
 Como los tres modelos devuelven **grados de confianza** y no solo etiquetas, la evaluación es probabilística:
 
 - `accuracy`
-- **`brier_score`** — métrica principal de selección
+- **`brier_score`** - métrica principal de selección
 - `log_loss`
-- `gap_to_bayes_error` — distancia al óptimo teórico del escenario
+- `gap_to_bayes_error` - distancia al óptimo teórico del escenario
 - **Descomposición de Murphy** del Brier: `reliability` (calibración), `resolution` (poder discriminante), `uncertainty`
-- `ece` — Expected Calibration Error, con bins de confianza agregables entre repeticiones
+- `ece` - Expected Calibration Error, con bins de confianza agregables entre repeticiones
 
-> 💡 La selección se hace por **Brier** y no por accuracy: dos modelos pueden acertar lo mismo y estar muy desigualmente calibrados.
+>  La selección se hace por **Brier** y no por accuracy: dos modelos pueden acertar lo mismo y estar muy desigualmente calibrados.
 
 ---
 
@@ -87,7 +87,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install numpy scipy scikit-learn pandas matplotlib
 ```
 
-> Los scripts usan importaciones relativas al paquete (`from modelos... import`), así que **ejecútalos desde `src/tfm/`**.
+> Los scripts usan importaciones relativas al paquete (`from modelos... import`), así que **ejecutalos desde `src/tfm/`**.
 
 ---
 
@@ -99,7 +99,7 @@ cd src/tfm
 
 ### Elegir los hiperparámetros del componente difuso
 
-Barre la rejilla `n_mfs_per_feature × ridge` para cada geometría, con una regla de meseta que solo cambia de ganador si la mejora supera una tolerancia.
+Barre la rejilla `n_mfs_per_feature × ridge` para cada geometria, con una regla de meseta que solo cambia de ganador si la mejora supera una tolerancia.
 
 ```bash
 python3 eleccion_tsk.py
@@ -119,7 +119,7 @@ Barre `α ∈ {0.0, 0.1, …, 1.0}` reutilizando los hiperparámetros del paso a
 python3 main_tsk.py
 ```
 
-### 4️⃣ Analizar y graficar
+### Analizar y graficar
 
 ```bash
 python3 analisis.py resultados/csv/resultados_experimento_tsk.csv
@@ -127,13 +127,13 @@ python3 figuras_memoria.py resultados/csv/resultados_experimento_tsk.csv
 python3 figura_curva_alpha.py resultados/csv_alpha_tsk/resultados_alpha_tsk_sweep.csv
 ```
 
-Salidas: resúmenes agregados, comparaciones pareadas modelo-a-modelo, pendientes de degradación frente al ruido, diagramas de fiabilidad, fronteras de decisión y el plano fiabilidad–resolución.
+Salidas: resumenes agregados, comparaciones pareadas modelo-a-modelo, pendientes de degradación frente al ruido, diagramas de fiabilidad, fronteras de decisión y el plano fiabilidad–resolución.
 
 ---
 
 ## Autor
 
-**Álvaro G.** — [@Alvarogmmz](https://github.com/Alvarogmmz)
+**Álvaro G.** - [@Alvarogmmz](https://github.com/Alvarogmmz)
 
 Trabajo Fin de Máster sobre Inferencia Bayesiana-Fuzzy para la estimación en presencia de ruido y solapamiento distribucional.
 
